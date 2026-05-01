@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách nhân viên</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h2>Quản lý nhân sự</h2>
+<a th:href="@{/employees/add}" class="btn btn-primary mb-3">Thêm nhân viên mới</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Ảnh</th>
+        <th>Tên nhân viên</th>
+        <th>Tuổi</th>
+        <th>Phòng ban</th>
+        <th>Trạng thái</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td>
+            <img th:src="${emp.avatar != null ? '/uploads/' + emp.avatar : 'https://via.placeholder.com/50'}"
+                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+        </td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.age}"></td>
+        <td th:text="${emp.department != null ? emp.department.name : 'Chưa có'}"></td>
+        <td th:text="${emp.status == 1 ? 'Hoạt động' : 'Nghỉ'}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
